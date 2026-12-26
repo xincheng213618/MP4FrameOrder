@@ -1,0 +1,32 @@
+<UserControl x:Class="FrameOrder.Desktop.DropArt"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" IsHitTestVisible="False">
+  <Viewbox>
+    <Canvas Width="268" Height="145">
+      <Ellipse Width="150" Height="125" Canvas.Left="59" Canvas.Top="9" Fill="#EEF2FF"/>
+      <Ellipse Width="146" Height="10" Canvas.Left="61" Canvas.Top="125" Fill="#DFE6FC"/>
+      <Path Stroke="#91A4EF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+            Data="M42 44 L54 44 M48 38 L48 50 M213 96 L224 96 M218.5 90.5 L218.5 101.5"/>
+      <Ellipse Canvas.Left="215" Canvas.Top="38" Width="8" Height="8" Fill="#92DCCE"/>
+      <Ellipse Canvas.Left="39" Canvas.Top="87" Width="6" Height="6" Fill="#BBC8FE"/>
+      <Path Stroke="#A1B2FA" StrokeThickness="1.5" StrokeDashArray="2 3" Data="M8,69 L75,69 M197,69 L260,69"/>
+      <Border Canvas.Left="76" Canvas.Top="21" Width="110" Height="78" CornerRadius="13" Background="#BCCBFF" RenderTransformOrigin=".5,.5">
+        <Border.RenderTransform><RotateTransform Angle="-10"/></Border.RenderTransform>
+      </Border>
+      <Border Canvas.Left="80" Canvas.Top="23" Width="112" Height="78" CornerRadius="13" Background="#CAD8FD" RenderTransformOrigin=".5,.5">
+        <Border.RenderTransform><RotateTransform Angle="8"/></Border.RenderTransform>
+      </Border>
+      <Border Canvas.Left="74" Canvas.Top="30" Width="120" Height="83" CornerRadius="13" BorderBrush="#FDFEFF" BorderThickness="3">
+        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".9,1">
+          <GradientStop Color="#7296FF" Offset="0"/><GradientStop Color="#4357D9" Offset="1"/>
+        </LinearGradientBrush></Border.Background>
+      </Border>
+      <Path Stroke="#DDE5FF" StrokeDashArray="1.4 1.4" StrokeThickness="5" Data="M86,47 L86,98 M182,47 L182,98"/>
+      <Path Fill="#FFFFFF" Data="M123,57 Q123,52 128,55 L151,68 Q156,71 151,74 L128,87 Q123,90 123,85 Z"/>
+      <Border Canvas.Left="50" Canvas.Top="101" Width="167" Height="20" CornerRadius="6" Background="White" BorderThickness="1.5" BorderBrush="#C9D6FE"/>
+      <Path Stroke="#91A7F7" StrokeDashArray="1.3 0.8" StrokeThickness="6" Data="M58,111 L212,111"/>
+      <Path Stroke="#158F82" StrokeThickness="2.5" Data="M155,100 L155,126"/>
+      <Path Fill="#17AA96" Data="M148,96 L162,96 L162,102 L155,108 L148,102 Z"/>
+    </Canvas>
+  </Viewbox>
+</UserControl>

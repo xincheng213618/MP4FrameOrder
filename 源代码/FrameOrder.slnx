@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="App/FrameOrder.csproj" />
+  <Project Path="Core/FrameOrder.Core.csproj" />
+  <Project Path="Tests/FrameOrder.Tests.csproj" />
+</Solution>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MP4帧序检查</AssemblyName>
+    <RootNamespace>FrameOrder.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>FrameOrder.ico</ApplicationIcon>
+    <Product>MP4 帧序检查</Product>
+    <Description>检查并修复 MP4 视频的显示时间戳</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/FrameOrder.Core.csproj" />
+    <Resource Include="FrameOrder.ico" />
+  </ItemGroup>
+</Project>
