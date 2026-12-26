@@ -1,0 +1,52 @@
+name: Build Windows ffprobe
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  ffprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Install MinGW-w64 and NASM
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-win32 nasm
+      - name: Verify FFmpeg source
+        run: |
+          $archive = 'ffmpeg-8.1.4.tar.xz'
+          curl --fail --location --retry 3 --output $archive "https://ffmpeg.org/releases/$archive"
+          if ((Get-FileHash -LiteralPath $archive).Hash -ne '8155BDAF6640BFCEC206D543A152832D1737A225EB64EDF7D9E4F912F0F04BAC') {
+            throw 'Unexpected FFmpeg archive digest'
+          }
+          tar -xf $archive
+      - name: Build standalone ffprobe for local MP4 files
+        working-directory: ffmpeg-8.1.4
+        run: |
+          $options = @(
+            '--target-os=mingw32', '--arch=x86_64', '--cross-prefix=x86_64-w64-mingw32-',
+            '--cc=x86_64-w64-mingw32-gcc-win32', '--extra-ldflags=-static',
+            '--disable-autodetect', '--enable-w32threads', '--disable-network',
+            '--disable-protocols', '--enable-protocol=file', '--disable-demuxers', '--enable-demuxer=mov',
+            '--disable-encoders', '--disable-muxers', '--disable-avdevice', '--disable-avfilter',
+            '--disable-ffmpeg', '--disable-ffplay', '--disable-doc', '--disable-debug'
+          )
+          ./configure @options
+          if ($LASTEXITCODE) { throw 'Configure failed' }
+          make -j ([Environment]::ProcessorCount) ffprobe.exe
+          if ($LASTEXITCODE) { throw 'Compilation failed' }
+          x86_64-w64-mingw32-objdump -p ffprobe.exe | Select-String 'DLL Name'
+          Get-FileHash -LiteralPath ffprobe.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ffprobe-win-x64
+          path: |
+            ffmpeg-8.1.4/ffprobe.exe
+            ffmpeg-8.1.4/COPYING.LGPLv2.1
+            ffmpeg-8.1.4/LICENSE.md
+          if-no-files-found: error

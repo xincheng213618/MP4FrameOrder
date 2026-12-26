@@ -1,0 +1,15 @@
+# Local app, media and release output
+/组件/
+/artifacts/
+*.exe
+*.mp4
+*.m4v
+*.part
+*.jsonl
+*.csv
+*.zip
+*.pfx
+.env
+.env.*
+Thumbs.db
+Desktop.ini
